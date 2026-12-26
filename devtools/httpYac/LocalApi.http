@@ -1,0 +1,47 @@
+# [Ctrl]+[Alt]+[R] で各セクションを実行
+
+### カテゴリ一覧の取得
+GET http://localhost:3000/api/categories
+
+### カテゴリの作成
+POST http://localhost:3000/api/admin/categories
+Content-Type: application/json
+
+{
+  "name": "カテゴリ5"
+}
+
+### カテゴリの削除
+@category_id = a2316faa-a1c2-4238-98d7-31bc6f045a3c
+DELETE http://localhost:3000/api/admin/categories/{{category_id}}
+
+### カテゴリの名前を変更
+@category_id = 8c4f5e26-e48a-41bd-b353-66066f01c4fb
+PUT http://localhost:3000/api/admin/categories/{{category_id}}
+Content-Type: application/json
+
+{
+  "name": "カテゴリA"
+}
+
+### 単一の投稿記事の取得
+@post_id = 10e87d77-52a7-4943-a316-662accc8997f
+GET http://localhost:3000/api/posts/{{post_id}}
+
+### 投稿記事の削除
+@post_id = 10e87d77-52a7-4943-a316-662accc8997f
+DELETE http://localhost:3000/api/admin/posts/{{post_id}}
+
+### 投稿記事の変更
+@post_id = a3551e93-68d3-4eb2-8e93-925742f330e4
+PUT http://localhost:3000/api/admin/posts/{{post_id}}
+Content-Type: application/json
+
+{
+  "title": "投稿Z",
+  "content": "投稿Zの本文。<br/>投稿Zの本文。投稿Zの本文。",
+  "coverImageURL": "https://w1980.blob.core.windows.net/pg3/cover-img-red.jpg",
+  "categoryIds": [
+    "97873c81-4dc3-4bd2-ad69-7144814d15da"
+  ]
+}
