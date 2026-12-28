@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next Blog App
 
-## Getting Started
+## 概要
 
-First, run the development server:
+React と Next.js を用いたブログアプリケーションです。
+投稿記事の作成・編集・削除や、カテゴリの作成・編集・削除が可能です。
+また、投稿記事の一覧表示・記事詳細の表示に加えて、管理画面からの検索・絞り込みやプレビュー表示にも対応しています。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 主な機能
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 投稿記事一覧・記事詳細の表示
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+投稿された記事を一覧で見ることができ、記事をクリックすると記事詳細ページに遷移します。
+管理画面で作成・編集・削除した記事やカテゴリの内容が、そのまま公開ページに反映されます。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+<img width="508" height="393" alt="home" src="https://github.com/user-attachments/assets/5ee9fa61-a216-4a2a-9d63-bd09aba3c846" />
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+### 投稿記事の作成・編集・削除（管理画面）
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+タイトルや本文、カバー画像（URL）、カテゴリを指定して記事を作成できます。
+記事の編集画面では、内容の変更や削除が可能です。削除時には確認ダイアログを表示し、誤操作を防ぐようにしています。
+また、記事一覧画面や編集画面には「プレビュー」ボタンを設置しており、別タブで公開ページの表示をすぐに確認できます。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+<!-- ここに管理画面（記事一覧・新規作成・編集）のスクショを貼ってください -->
 
-## Deploy on Vercel
+### 検索・カテゴリ絞り込み
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+管理画面の投稿記事一覧ページでは、タイトルでのキーワード検索とカテゴリでの絞り込みができます。
+スマホなど画面幅が狭い環境でも操作しやすいように、レスポンシブ対応にしています。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### カテゴリの作成・編集・削除
+
+記事と同じようにカテゴリの作成・編集・削除が可能です。
+カテゴリ一覧では、各カテゴリ名をクリックすると編集画面へ移動でき、右側の削除ボタンから削除できます。
+
+<!-- ここにカテゴリ一覧のスクショを貼ってください -->
+
+## 使用技術
+
+### フロントエンド
+
+- Next.js（App Router）
+- React
+- TypeScript
+- Tailwind CSS
+- Font Awesome
+- dayjs
+- isomorphic-dompurify
+
+### バックエンド・データ
+
+- Next.js Route Handlers
+- Prisma
+
+## 開発期間
+
+2026年10月30日 - 2026年12月27日
